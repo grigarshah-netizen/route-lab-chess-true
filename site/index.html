@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Lab | Chess-True</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/wQ.png">
+</head>
+<body class="tsp-page">
+    <header class="site-header">
+        <div class="logo">
+            <img src="img/wQ.png" alt="Chess-True">
+            <span>Chess-True</span>
+        </div>
+
+        <nav class="main-nav">
+            <a href="https://chess-true.com/">Home</a>
+            <a href="https://chess-true.com/analysis.html">Analysis</a>
+            <a href="https://chess-true.com/play.html">Play</a>
+            <a href="index.html" class="active">Route Lab</a>
+            <a href="https://chess-true.com/down.html">Download</a>
+            <a href="https://chess-true.com/about.html">About</a>
+        </nav>
+    </header>
+
+    <main class="tsp-shell">
+        <section class="tsp-heading">
+            <p class="home-kicker">Live optimization experiment</p>
+            <h1>Travelling Salesperson Route Lab</h1>
+            <p>
+                Build a directed cost matrix and send it to the Chess-True calculation worker.
+                New best routes appear here while the exact search continues.
+            </p>
+        </section>
+
+        <section class="tsp-workspace">
+            <div class="tsp-control-card">
+                <div class="tsp-worker-line">
+                    <span id="workerDot" class="tsp-status-dot" aria-hidden="true"></span>
+                    <strong id="workerStatus">Connecting…</strong>
+                    <span id="queueStatus">Queue status unavailable</span>
+                </div>
+
+                <fieldset class="tsp-mode-picker">
+                    <legend>Matrix source</legend>
+                    <label>
+                        <input type="radio" name="matrixMode" value="random" checked>
+                        Random matrix
+                    </label>
+                    <label>
+                        <input type="radio" name="matrixMode" value="manual">
+                        Enter manually
+                    </label>
+                </fieldset>
+
+                <div class="tsp-controls">
+                    <label for="cityCount">
+                        Cities
+                        <input id="cityCount" type="number" min="3" max="15" step="1" value="6" inputmode="numeric">
+                    </label>
+                    <label for="maxEdgeValue">
+                        Maximum edge cost
+                        <input id="maxEdgeValue" type="number" min="1" max="255" step="1" value="255" inputmode="numeric">
+                    </label>
+                    <button id="prepareMatrix" class="secondary-btn" type="button">Prepare matrix</button>
+                    <button id="startTsp" class="main-btn" type="button" disabled>Start calculation</button>
+                    <button id="cancelTsp" class="tsp-cancel" type="button" autocomplete="off" hidden>Cancel calculation</button>
+                </div>
+
+                <p id="tspMessage" class="tsp-message" role="status" aria-live="polite">
+                    Waiting for the calculation worker.
+                </p>
+            </div>
+
+            <div class="tsp-matrix-card">
+                <div class="tsp-section-title">
+                    <div>
+                        <p class="home-kicker">Directed costs</p>
+                        <h2 id="matrixTitle">Cost matrix</h2>
+                    </div>
+                    <span>Each value: 0–255</span>
+                </div>
+                <div id="matrixEmpty" class="tsp-empty">
+                    A random matrix will be shown when the calculation starts.
+                </div>
+                <div id="matrixWrap" class="tsp-matrix-wrap" hidden></div>
+            </div>
+
+            <aside class="tsp-result-card">
+                <div class="tsp-section-title">
+                    <div>
+                        <p class="home-kicker">Live result</p>
+                        <h2 id="resultState">Not started</h2>
+                    </div>
+                    <span id="elapsedValue">0 ms</span>
+                </div>
+
+                <dl class="tsp-metrics">
+                    <div><dt>Best cost</dt><dd id="bestCost">—</dd></div>
+                    <div><dt>Calculations</dt><dd id="calculationCount">—</dd></div>
+                    <div><dt>Disk data</dt><dd id="diskSize">—</dd></div>
+                </dl>
+
+                <div class="tsp-route-box">
+                    <span>Best route</span>
+                    <strong id="bestRoute">—</strong>
+                </div>
+
+                <div class="tsp-progress-title">
+                    <h3>Improvements</h3>
+                </div>
+                <ol id="progressLog" class="tsp-progress-log">
+                    <li class="tsp-log-empty">Intermediate best routes will appear here.</li>
+                </ol>
+            </aside>
+        </section>
+    </main>
+
+    <script src="javs/tsp.js"></script>
+</body>
+</html>
